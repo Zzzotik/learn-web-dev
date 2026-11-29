@@ -1,14 +1,85 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Выбор даты и времени — КОНТУР</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <header class="site-header">
+    <div class="site-header__inner container">
+      <div class="brand" aria-label="КОНТУР — барбершоп">
+        <strong class="brand__name">КОНТУР</strong>
+        <span class="brand__type">БАРБЕРШОП</span>
+      </div>
+      <a class="home-link" href="https://www.figma.com/proto/av5nm4d862ylGGgQtu0TF5?node-id=1-14">На главную</a>
     </div>
-  </body>
+  </header>
+
+  <main class="booking container">
+    <p class="booking__eyebrow">Онлайн-запись <span aria-hidden="true">/</span> шаг 3 из 5</p>
+    <nav class="progress" aria-label="Этапы записи">
+      <ol class="progress__list">
+        <li class="progress__step progress__step--done"><span class="progress__number">01</span> Мастер</li>
+        <li class="progress__step progress__step--done"><span class="progress__number">02</span> Услуга</li>
+        <li class="progress__step progress__step--current" aria-current="step"><span class="progress__number">03</span> Дата и время</li>
+        <li class="progress__step"><span class="progress__number">04</span> Контакты</li>
+        <li class="progress__step"><span class="progress__number">05</span> Подтверждение</li>
+      </ol>
+    </nav>
+
+    <h1 class="booking__title">Выберите дату и время</h1>
+    <p class="booking__subtitle">Указано местное время Екатеринбурга.</p>
+
+    <div class="booking__layout">
+      <form class="booking-form" id="booking-form">
+        <div class="booking-form__panels">
+          <fieldset class="panel calendar">
+            <legend class="sr-only">Дата визита</legend>
+            <div class="calendar__header">
+              <h2 class="panel__heading" id="month-title" aria-live="polite">Календарь</h2>
+              <div class="calendar__navigation" aria-label="Переключение месяца">
+                <button type="button" id="prev-month" aria-label="Предыдущий месяц">‹</button>
+                <button type="button" id="next-month" aria-label="Следующий месяц">›</button>
+              </div>
+            </div>
+            <div class="calendar__grid">
+              <span class="calendar__weekday">Пн</span><span class="calendar__weekday">Вт</span>
+              <span class="calendar__weekday">Ср</span><span class="calendar__weekday">Чт</span>
+              <span class="calendar__weekday">Пт</span><span class="calendar__weekday">Сб</span>
+              <span class="calendar__weekday">Вс</span>
+            </div>
+            <div class="calendar__grid" id="calendar-days" aria-label="Дни месяца"></div>
+          </fieldset>
+
+          <fieldset class="panel slots">
+            <legend class="sr-only">Время визита</legend>
+            <h2 class="panel__heading slots__date" id="slot-date">Доступное время</h2>
+            <div class="slots__grid" id="slot-grid" aria-label="Интервалы записи"></div>
+            <p class="slots__message" id="slot-message" role="status" hidden></p>
+          </fieldset>
+        </div>
+        <div class="booking-form__actions">
+          <a class="action action--secondary" href="https://www.figma.com/proto/av5nm4d862ylGGgQtu0TF5?node-id=1-114">Назад</a>
+          <div class="booking-form__next">
+            <p class="booking-form__selection" id="selection" aria-live="polite"></p>
+            <button class="action action--primary" id="continue" type="submit" disabled>Далее</button>
+          </div>
+        </div>
+        <p class="booking-form__notice" id="continue-notice" role="status" hidden></p>
+      </form>
+
+      <aside class="summary" aria-labelledby="summary-title">
+        <h2 class="summary__heading" id="summary-title">Ваша запись</h2>
+        <dl class="summary__list">
+          <div class="summary__item"><dt class="summary__label">Мастер</dt><dd class="summary__value">Артём Волков</dd></div>
+          <div class="summary__item"><dt class="summary__label">Услуга</dt><dd class="summary__value">Мужская стрижка · 45 мин</dd></div>
+          <div class="summary__item"><dt class="summary__label">Стоимость</dt><dd class="summary__value">1 700 ₽</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
 </html>
